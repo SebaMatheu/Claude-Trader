@@ -22,7 +22,12 @@ def test_connection():
         testnet=TESTNET,
         api_key=API_KEY,
         api_secret=API_SECRET,
+        recv_window=10000,
     )
+    # Disable SSL verification to handle self-signed proxy certificates
+    session.client.verify = False
+    import urllib3
+    urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
     # 1. Server time (no auth required)
     resp = session.get_server_time()
