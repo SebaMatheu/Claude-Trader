@@ -1,2 +1,0 @@
-# Claude-Trader
-Trading Master
